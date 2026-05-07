@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* shadcn/ui semantic tokens (aligned with dark Genome UI) */
+:root {
+  --radius: 0.75rem;
+  --background: #080a0d;
+  --foreground: #e4e6ea;
+  --card: #0e1116;
+  --card-foreground: #e4e6ea;
+  --popover: #0e1116;
+  --popover-foreground: #e4e6ea;
+  --primary: #4a8fd4;
+  --primary-foreground: #e4e6ea;
+  --muted: #131820;
+  --muted-foreground: #7d8594;
+  --border: #1e242d;
+  --ring: #4a8fd4;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Page / narrative UI */
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  /* Data panels, heatmap, legend — Roboto Mono */
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  /* Long-form explorer intro (subtitle block paragraph only) */
+  --font-domine: "Domine", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Genome explorer — alias shadcn tokens where identical; only unique values below */
+  --color-me-bg: var(--color-background);
+  --color-me-fg: var(--color-foreground);
+  --color-me-muted: var(--color-muted-foreground);
+  --color-me-border: var(--color-border);
+  --color-me-panel: var(--color-card);
+  --color-me-accent: var(--color-primary);
+  --color-me-track: #2d3642;
+  --color-me-gene-bg: rgba(88, 160, 255, 0.22);
+  --color-me-gold: #f0d080;
+  --color-me-hint: #525a66;
+  --color-me-subtitle: #7a8394;
+  --color-me-description: #b0bac9;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/**
+ * Default layout density — Montserrat, larger type, generous spacing.
+ * Use on the explorer shell (titles, intro copy, spacing between major blocks).
+ */
+.me-density-default-layout {
+  --me-section-gap: 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.me-density-default-layout .me-explorer-top-row {
+  margin-bottom: 0.5rem;
+  padding-bottom: var(--me-section-gap);
+}
+
+.me-density-default-layout .me-explorer-top-row > header {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.me-density-default-layout .me-explorer-top-row > header h1 {
+  font-size: clamp(2.125rem, 4vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.me-density-default-layout .me-explorer-top-row > header h2.me-explorer-subtitle {
+  margin-top: 0.875rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--color-me-subtitle);
+}
+
+.me-density-default-layout .me-explorer-top-row > header > p.me-explorer-description {
+  margin-top: 0.625rem;
+  max-width: 65ch;
+  font-family: var(--font-domine);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--color-me-description);
+}
+
+/* Legend footnote + heatmap zoom hint — card-detail copy (Montserrat), 2px smaller than body hints */
+.me-density-default-layout .me-default-legend-footnote,
+.me-density-default-layout .me-chart-hint {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+/* Variant / idle copy under charts — Montserrat (not card mono) */
+.me-density-default-layout .me-explorer-details {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+}
+
+.me-density-default-layout .me-explorer-chart-gap,
+.me-density-default-layout .me-explorer-details-wrap {
+  margin-top: var(--me-section-gap);
+}
+
+/**
+ * Compressed card density — Roboto Mono, smaller type, tight rhythm.
+ * Apply on card roots (heatmap shell, legend, popovers).
+ */
+.me-density-compressed {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  font-variant-ligatures: none;
+}
+
+.me-density-compressed .me-region-caption-row,
+.me-density-compressed .me-controls-host {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.me-density-compressed[data-slot="card"] {
+  font-size: 0.8125rem;
+  line-height: 1.38;
+}
+
+.me-density-compressed[data-slot="card"] [data-slot="card-header"] {
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem 0.35rem;
+}
+
+.me-density-compressed[data-slot="card"] [data-slot="card-title"] {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.me-density-compressed[data-slot="card"] [data-slot="card-description"] {
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+.me-density-compressed[data-slot="card"] [data-slot="card-content"] {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
+.me-density-compressed[data-slot="card"] [data-slot="card-content"] dl {
+  gap: 0.125rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+/* Explorer legend (custom header row + CardContent, not shadcn CardHeader) */
+.me-explorer-legend-card.me-density-compressed > .me-explorer-legend-strip {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+}
+
+.me-explorer-legend-card.me-density-compressed [data-slot="card-content"] {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Gene hover card: detail copy uses Montserrat; keeps compressed sizing from .me-density-compressed */
+.me-explorer-gene-details-card.me-density-compressed {
+  font-family: var(--font-sans);
+}
+
+.me-details-hover {
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.me-details-title {
+  color: var(--color-foreground);
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.me-disease {
+  color: var(--color-me-gold);
+  font-style: normal;
+}
+
+.me-svg .me-axis path,
+.me-svg .me-axis line {
+  stroke: var(--color-border);
+  shape-rendering: crispEdges;
+}
+
+.me-svg .me-axis text {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
