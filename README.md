@@ -14,11 +14,14 @@ Interactive browser UI for exploring synthetic variants along a genomic interval
 
 ## Two display densities
 
-The layout deliberately mixes two rhythm systems:
+The layout deliberately mixes two display styles, one for reading paragraph style text and one for higher information density:
 
-1. **Default layout density** (`.me-density-default-layout`) wraps the page chrome: titles, subtitle, description, loading/error states, and spacing between major blocks. It uses the sans stack, slightly larger body type, and wider section gaps for reading comfort.
+1. **Default layout density** (`.me-density-default-layout`) wraps the page chrome: titles, subtitle, description, loading/error states, and spacing between major blocks. It uses the sans stack, slightly larger body type, and wider section gaps for reading comfort. Favors whitespace & serifs to create main visual blocks.
 
-2. **Compressed density** (`.me-density-compressed`) applies to the heatmap shell, legend card, and gene hover card: monospace-forward typography, smaller UI type, and tighter card header/content padding so more data fits in the same footprint.
+2. **Compressed density** (`.me-density-compressed`) applies to the heatmap shell, legend card, and gene hover card: monospace-forward typography, smaller UI type, and tighter card header/content padding so more data fits in the same footprint. Favors lines & mono spaced fonts when whitespace collapses.
+
+*Headers are universally sans-serif
+
 
 The chart’s inner DOM is created by D3 but applies the same Tailwind utility classes and density hooks so it visually matches the React cards.
 
